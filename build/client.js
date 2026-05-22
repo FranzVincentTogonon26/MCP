@@ -190,7 +190,7 @@ async function handlePrompt(prompt) {
 }
 async function handleServerMessagePrompt(message) {
     if (message.content.type !== "text")
-        return;
+        return null;
     console.log(message.content.text);
     const run = await confirm({
         message: "Would you like to run the above prompt",

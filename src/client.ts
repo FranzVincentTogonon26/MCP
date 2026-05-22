@@ -222,8 +222,8 @@ async function handlePrompt(prompt: Prompt) {
   }
 }
 
-async function handleServerMessagePrompt(message: PromptMessage) {
-  if (message.content.type !== "text") return
+async function handleServerMessagePrompt( message: PromptMessage ): Promise<string | null> {
+  if (message.content.type !== "text") return null
 
   console.log(message.content.text)
   const run = await confirm({
