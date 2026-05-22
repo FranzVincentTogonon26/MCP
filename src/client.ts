@@ -222,6 +222,23 @@ async function handlePrompt(prompt: Prompt) {
   }
 }
 
+async function handleServerMessagePrompt(message: PromptMessage) {
+  if (message.content.type !== "text") return
 
+  console.log(message.content.text)
+  const run = await confirm({
+    message: "Would you like to run the above prompt",
+    default: true,
+  })
+
+  if (!run) return null
+
+  const { text } = await generateText({
+    model: google("gemini-2.0-flash"),
+    prompt: message.content.text,
+  })
+
+  return text
+}
 
 main()

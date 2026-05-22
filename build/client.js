@@ -1,6 +1,6 @@
 import "dotenv/config";
 import { createGoogleGenerativeAI } from "@ai-sdk/google";
-import { input, select } from "@inquirer/prompts";
+import { confirm, input, select } from "@inquirer/prompts";
 import { Client } from "@modelcontextprotocol/sdk/client/index.js";
 import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js";
 import { CreateMessageRequestSchema, } from "@modelcontextprotocol/sdk/types.js";
@@ -187,5 +187,21 @@ async function handlePrompt(prompt) {
     for (const message of response.messages) {
         console.log(await handleServerMessagePrompt(message));
     }
+}
+async function handleServerMessagePrompt(message) {
+    if (message.content.type !== "text")
+        return;
+    console.log(message.content.text);
+    const run = await confirm({
+        message: "Would you like to run the above prompt",
+        default: true,
+    });
+    if (!run)
+        return null;
+    const { text } = await generateText({
+        model: google("gemini-2.0-flash"),
+        prompt: message.content.text,
+    });
+    return text;
 }
 main();
