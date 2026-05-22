@@ -1,0 +1,69 @@
+[
+    {
+        "id": 1,
+        "name": "Maria Santos",
+        "email": "mariasantos@gmail.com",
+        "phone": "09171234567"
+    },
+    {
+        "id": 2,
+        "name": "Jose Reyes",
+        "email": "josereyes@yahoo.com",
+        "phone": "09281234567"
+    },
+    {
+        "id": 3,
+        "name": "Angela Cruz",
+        "email": "angelacruz@gmail.com",
+        "phone": "09351234567"
+    },
+    {
+        "id": 4,
+        "name": "Ramon Dela Torre",
+        "email": "ramondelatorre@outlook.com",
+        "phone": "09461234567"
+    },
+    {
+        "id": 5,
+        "name": "Liza Mendoza",
+        "email": "lizamendoza@gmail.com",
+        "phone": "09551234567"
+    },
+    {
+        "id": 6,
+        "name": "Carlo Bautista",
+        "email": "carlobautista@yahoo.com",
+        "phone": "09671234567"
+    },
+    {
+        "id": 7,
+        "name": "Patricia Villanueva",
+        "email": "patriciavillanueva@gmail.com",
+        "phone": "09751234567"
+    },
+    {
+        "id": 8,
+        "name": "Eduardo Gomez",
+        "email": "eduardogomez@outlook.com",
+        "phone": "09181234567"
+    },
+    {
+        "id": 9,
+        "name": "Sunshine Aquino",
+        "email": "sunshineaquino@gmail.com",
+        "phone": "09291234567"
+    },
+    {
+        "id": 10,
+        "name": "Mark Tolentino",
+        "email": "marktolentino@yahoo.com",
+        "phone": "09361234567"
+    },
+    {
+        "id": 11,
+        "name": "Jen",
+        "email": "Funcion",
+        "address": "Catyblian",
+        "phone": "8988990534"
+    }
+]

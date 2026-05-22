@@ -1,0 +1,83 @@
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import z from "zod";
+import fs from "node:fs/promises";
+const server = new McpServer({
+    name: "weather",
+    version: "1.0.0",
+    // capabilities: {
+    //     resources: {},
+    //     tools: {},
+    //     prompts: {},
+    // }
+});
+server.resource("users", "users://all", {
+    description: "Get all users data from the database..",
+    title: "Users",
+    mimeType: "application/json"
+}, async (uri) => {
+    const users = await import("./data/users.json", {
+        with: { type: "json" }
+    }).then(m => m.default);
+    return {
+        contents: [
+            { uri: uri.href, text: JSON.stringify(users), mimeType: "application/json" }
+        ]
+    };
+});
+server.tool("create-user", "Create a new user in the database", {
+    name: z.string(),
+    email: z.string(),
+    address: z.string(),
+    phone: z.string(),
+}, {
+    title: "Create User",
+    readOnlyHint: false,
+    destructiveHint: false,
+    idempotentHint: false,
+    openWorldHint: true
+}, async (params) => {
+    try {
+        const id = await createUser(params);
+        return {
+            content: [
+                { type: "text", text: `User ${id} created successfully..` }
+            ]
+        };
+    }
+    catch {
+        return {
+            content: [
+                { type: "text", text: "Failed to save user.." }
+            ]
+        };
+    }
+});
+server.prompt("generate-user", "Generate a new user data", {
+    name: z.string().optional(),
+}, ({ name }) => {
+    return {
+        messages: [
+            {
+                role: "user",
+                content: {
+                    type: "text",
+                    text: `Generated a fake user with name ${name}. The user should have a realistic name, email, address and phone number. `
+                }
+            }
+        ]
+    };
+});
+async function createUser(user) {
+    const users = await import("./data/users.json", {
+        with: { type: "json" }
+    }).then(m => m.default);
+    const id = users.length + 1;
+    users.push({ id, ...user });
+    await fs.writeFile("./src/data/users.json", JSON.stringify(users, null, 2));
+}
+async function main() {
+    const transport = new StdioServerTransport();
+    await server.connect(transport);
+}
+main();
